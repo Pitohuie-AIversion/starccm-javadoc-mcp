@@ -40,7 +40,7 @@ Step by step, with the Windows pitfalls (the MSIX build of Claude Desktop silent
 
 ## Optional: an API notebook that survives compaction
 
-When a long Claude Code session compacts its context, the model forgets which classes and methods it already looked up and fetches them again. Set `STARCCM_MCP_CUADERNO` (*cuaderno* is Spanish for notebook) to a folder and the server keeps one notebook file per project there: one line per class and method the session looked up, with its signature, return type and first sentence, or `No.` when the class does not have it. Each class page read with `get_doc` also leaves one line with the methods that page declares, as `name(ParamType, ...): ReturnType`, cut at 600 characters with `(+N)` for the ones left out. A fixed core of seven common pairs (`lib/cuaderno-nucleo.txt`) goes first; the rest is capped at 4,000 characters, oldest lines dropped first. The notebook never changes what `search_api` or `get_doc` return. Without the variable it does nothing.
+When a long Claude Code session compacts its context, the model forgets which classes and methods it already looked up and fetches them again. Set `STARCCM_MCP_CUADERNO` (*cuaderno* is Spanish for notebook) to a folder, created if it does not exist, and the server keeps one notebook file per project there: one line per class and method the session looked up, with its signature, return type and first sentence, or `No.` when the class does not have it. Each class page read with `get_doc` also leaves one line with the methods that page declares, as `name(ParamType, ...): ReturnType`, cut at 600 characters with `(+N)` for the ones left out. A fixed core of seven common pairs (`lib/cuaderno-nucleo.txt`) goes first; the rest is capped at 4,000 characters, oldest lines dropped first. The notebook never changes what `search_api` or `get_doc` return. Without the variable it does nothing.
 
 Register the server with the variable:
 
@@ -64,6 +64,12 @@ Then add a `SessionStart` hook with matcher `compact` to your Claude Code user s
   }
 }
 ```
+
+If your settings already have a `SessionStart` hook, add this entry to the existing `SessionStart` list instead of adding a second `hooks` key. The hook also works from a project's `.claude/settings.local.json`.
+
+The server names the notebook file after the full path of the folder Claude Code started in, in lower case, with every character that is not a letter or a digit replaced by `-`, plus `.md`. The hook finds it through `CLAUDE_PROJECT_DIR`, which Claude Code sets to that folder, so a `cd` during the session does not lose it. Each start of the server begins a new notebook with only the core: it covers one server run, not the history of the project.
+
+To update from an earlier version, run `git pull` and `npm install` in your clone and start a new Claude Code session. To turn the notebook on for a server you registered before, remove it with `claude mcp remove starccm --scope user` and add it again as above: `claude mcp add` refuses a name that already exists.
 
 ## Optional: compile a macro with javac
 

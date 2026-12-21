@@ -2,6 +2,12 @@
 
 What changed in the server, newest first. Version numbers follow [Semantic Versioning](https://semver.org/): a new minor number adds features and keeps every existing setup working. What the 1.1 changes save, measured in November 2026, is in the README, [What the 1.1 changes save](README.md#what-the-11-changes-save).
 
+## 1.3.1 (2026-12-20)
+
+### The notebook hook finds the notebook after a `cd` (2026-12-20)
+
+The server names the notebook file after the folder Claude Code started in, and the `SessionStart` hook looked for it under the folder the session was in when it compacted. If the session had run `cd` before compacting, the hook found no file and printed nothing, with no error. The hook now looks first under `CLAUDE_PROJECT_DIR`, the start folder that Claude Code passes to hooks, and then under the current folder as before. The README now also says how the file is named, that the notebook starts over each time the server starts, how to add the hook next to an existing `SessionStart` hook, and how to update from an earlier version. What `search_api` and `get_doc` return is unchanged.
+
 ## 1.3.0 (2026-12-19)
 
 ### The notebook also keeps what `get_doc` read (2026-12-19)
