@@ -1,14 +1,20 @@
 # Files derived from the private working repository into this one.
 # One path per line, relative to both roots. Anything not listed here stays private.
-# Exception: files native to this public repo, not derived from the private one, are not listed: tools/verificar-lista.mjs, tools/publish-list.txt, README.md, LICENSE, .gitattributes, bench/README.md, specimens/. tools/verificar-lista.mjs enforces exactly this set.
+# Exception: files native to this public repo, not derived from the private one, are not listed: tools/verificar-lista.mjs, tools/publish-list.txt, README.md, CHANGELOG.md, SECURITY.md, LICENSE, .gitattributes, bench/README.md, specimens/. tools/verificar-lista.mjs enforces exactly this set.
 # Derivation: copy this list, run the grep gate for user paths and LLM trace fields,
 # then commit. Never copy a folder.
 server.mjs
 lib/extract.mjs
+lib/resumen.mjs
+lib/cuaderno.mjs
+lib/cuaderno-ruta.mjs
+lib/cuaderno-nucleo.txt
+lib/compile.mjs
 package.json
 package-lock.json
 .gitignore
 tools/canario-supresion.mjs
+tools/cuaderno-hook.mjs
 tools/diagnostico-90.mjs
 tools/disecar-z6.mjs
 tools/flatten-map.mjs
@@ -20,6 +26,7 @@ tools/recon-zonas.mjs
 tools/segmentar-pagina.mjs
 tools/tok-selftest.mjs
 tools/verificar-colapso.mjs
+tools/verificar-compile.mjs
 sweep-corpus-b.mjs
 sweep-corpus-c.mjs
 sweep-corpus-c2.mjs
@@ -48,3 +55,19 @@ bench/runs/despues-50000/bench-calls.tsv
 bench/runs/t7-01/plan.json
 bench/runs/t7-gen-01/plan.json
 bench/runs/t7-02/medidas_t7q.json
+bench/runs/ab1-A1/bench-summary.json
+bench/runs/ab1-A1/bench-calls.tsv
+bench/runs/ab1-A2/bench-summary.json
+bench/runs/ab1-A2/bench-calls.tsv
+bench/runs/ab1-B1/bench-summary.json
+bench/runs/ab1-B1/bench-calls.tsv
+bench/runs/ab1-B2/bench-summary.json
+bench/runs/ab1-B2/bench-calls.tsv
+bench/runs/ab2-A1/bench2-summary.json
+bench/runs/ab2-A1/bench2-calls.tsv
+bench/runs/ab2-A2/bench2-summary.json
+bench/runs/ab2-A2/bench2-calls.tsv
+bench/runs/ab2-B1/bench2-summary.json
+bench/runs/ab2-B1/bench2-calls.tsv
+bench/runs/ab2-B2/bench2-summary.json
+bench/runs/ab2-B2/bench2-calls.tsv

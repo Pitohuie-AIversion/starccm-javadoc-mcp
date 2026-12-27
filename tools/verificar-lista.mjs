@@ -8,8 +8,10 @@ import { readFileSync } from "node:fs";
 
 const EXEMPT_EXACT = new Set([
   ".gitattributes",
+  "CHANGELOG.md",
   "LICENSE",
   "README.md",
+  "SECURITY.md",
   "bench/README.md",
   "tools/publish-list.txt",
   "tools/verificar-lista.mjs",
